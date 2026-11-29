@@ -1,0 +1,182 @@
+[
+  {
+    "id": "demo-route",
+    "text": "Demo route DEMO-101 runs from State Bank to KSRTC Bus Stand in the prototype. Ordered stops: State Bank, Hampankatta, PVS Circle, Lalbagh, KSRTC Bus Stand. This is demonstration data, not verified public service information.",
+    "metadata": {
+      "category": "route",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "state-bank",
+    "text": "State Bank is the first stop of demo route DEMO-101. Search aliases: State Bank, ಸ್ಟೇಟ್ ಬ್ಯಾಂಕ್, स्टेट बैंक, സ്റ്റേറ്റ് ബാങ്ക്.",
+    "metadata": {
+      "category": "stop",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "hampankatta",
+    "text": "Hampankatta is the second stop on demo route DEMO-101. Alternative spelling Hampankatte; ಹಂಪನಕಟ್ಟೆ, हम्पनकट्टा, ഹമ്പൻകട്ട.",
+    "metadata": {
+      "category": "stop",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "pvs",
+    "text": "PVS Circle is the third stop on demo route DEMO-101. Alias PVS, ಪಿವಿಎಸ್ ಸರ್ಕಲ್, पीवीएस सर्कल.",
+    "metadata": {
+      "category": "stop",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "lalbagh",
+    "text": "Lalbagh is the fourth stop on demo route DEMO-101. Alias Lal Bagh, ಲಾಲ್‌ಬಾಗ್, लालबाग, ലാൽബാഗ്.",
+    "metadata": {
+      "category": "stop",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "ksrtc",
+    "text": "KSRTC Bus Stand is the final stop on demo route DEMO-101. Alias KSRTC bus station. Do not infer other terminals or services.",
+    "metadata": {
+      "category": "stop",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "live-location",
+    "text": "For current bus location, active buses and GPS age, query the live transport database. This knowledge base contains no live locations.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "freshness",
+    "text": "The prototype marks GPS readings older than 60 seconds as stale. Never describe stale readings as current. A journey can remain active even when GPS is stale.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "waiting",
+    "text": "An active journey without GPS readings is waiting for location updates. Do not infer its position or arrival time.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "eta",
+    "text": "Prototype ETA is approximate, based on recent GPS-derived speed and straight-line distance to the next stop. It is not a timetable or guaranteed arrival time.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "eta-unavailable",
+    "text": "ETA may be unavailable when GPS is stale, speed is insufficient, or the bus is outside a recognized stop geofence. Do not invent an estimate.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "geofence",
+    "text": "The prototype uses a 100 metre stop geofence. Being near a stop does not prove a bus has stopped or passed it.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "offline",
+    "text": "Offline GPS samples may be buffered by the client and synchronized with their original capture timestamps. Live remote information requires connectivity. Passenger offline voice intelligence is future scope.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "conductor",
+    "text": "Only authorized conductors may start journeys and submit GPS updates for their own active journey. Drivers must not interact with the app while driving.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "route-choice",
+    "text": "Ask for origin and destination when unclear. Consult ordered route stops and check travel direction before suggesting a route. Do not invent connecting services.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "multiple-buses",
+    "text": "If multiple buses operate on a route, distinguish them by bus number and current GPS freshness. Do not assume the nearest bus is the earliest arrival.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "missing-data",
+    "text": "Fares, official schedules, accessibility, cancellations and citywide coverage are not established by the demo dataset. Say when information is unavailable.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "languages",
+    "text": "The intended voice languages are English, Kannada, Hindi and Malayalam. Gemini handles language interpretation; search queries can be translated to English for retrieval.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "terms",
+    "text": "Transport terminology: bus stop = ಬಸ್ ನಿಲ್ದಾಣ, बस स्टॉप, ബസ് സ്റ്റോപ്പ്; route = ಮಾರ್ಗ, मार्ग, റൂട്ട്; arrival time = ಆಗಮನದ ಸಮಯ, आगमन का समय, എത്തിച്ചേരുന്ന സമയം.",
+    "metadata": {
+      "category": "terminology",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  },
+  {
+    "id": "privacy",
+    "text": "Do not request or expose passwords, tokens or private conductor details. Passenger guidance should use public route and journey information only.",
+    "metadata": {
+      "category": "guidance",
+      "source": "Community Local Pulse prototype",
+      "scope": "demo"
+    }
+  }
+]
