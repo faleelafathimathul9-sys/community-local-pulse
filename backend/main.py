@@ -21,3 +21,7 @@ def health_check():
         "status": "healthy",
         "backend": "online"
     }
+
+from route_api import router as route_router
+
+app.include_router(route_router)
