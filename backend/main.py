@@ -25,3 +25,7 @@ def health_check():
 from route_api import router as route_router
 
 app.include_router(route_router)
+
+from auth_api import router as auth_router
+
+app.include_router(auth_router)
