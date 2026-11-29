@@ -1,0 +1,23 @@
+from fastapi import FastAPI
+
+app = FastAPI(
+    title="Community Local Pulse",
+    description="Multilingual voice-first public transport assistant",
+    version="0.1.0"
+)
+
+
+@app.get("/")
+def home():
+    return {
+        "project": "Community Local Pulse",
+        "message": "Backend is running successfully"
+    }
+
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy",
+        "backend": "online"
+    }
