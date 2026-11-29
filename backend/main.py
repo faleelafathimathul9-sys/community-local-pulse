@@ -37,3 +37,7 @@ app.include_router(journey_router)
 from gps_api import router as gps_router
 
 app.include_router(gps_router)
+
+from passenger_api import router as passenger_router
+
+app.include_router(passenger_router)
