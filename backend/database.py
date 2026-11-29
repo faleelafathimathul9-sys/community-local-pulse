@@ -1,21 +1,33 @@
-from pathlib import Path
+import os
 
+from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 
 BASE_DIR = Path(__file__).resolve().parent
 
-DATABASE_PATH = BASE_DIR / "community_pulse.db"
+DATABASE_PATH = Path(
+    os.getenv(
+        "DATABASE_PATH",
+        str(BASE_DIR / "community_pulse.db")
+    )
+).resolve()
+
+DATABASE_PATH.parent.mkdir(
+    parents=True,
+    exist_ok=True
+)
 
 DATABASE_URL = f"sqlite:///{DATABASE_PATH.as_posix()}"
 
-
 engine = create_engine(
     DATABASE_URL,
-    connect_args={"check_same_thread": False}
+    connect_args={
+        "check_same_thread": False,
+        "timeout": 30
+    }
 )
-
 
 SessionLocal = sessionmaker(
     autocommit=False,
@@ -23,11 +35,11 @@ SessionLocal = sessionmaker(
     bind=engine
 )
 
-
 Base = declarative_base()
 
 
 def get_db():
+
     db = SessionLocal()
 
     try:

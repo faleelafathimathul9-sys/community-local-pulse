@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      MOSS_PROJECT_ID: ${MOSS_PROJECT_ID:-}
+      MOSS_API_KEY: ${MOSS_API_KEY:-}
+      MOSS_INDEX_NAME: ${MOSS_INDEX_NAME:-community-local-pulse}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:8080}
+      DATABASE_PATH: /app/data/community_pulse.db
+
+    volumes:
+      - transport_data:/app/data
+
+    restart: unless-stopped
+
+volumes:
+  transport_data:
