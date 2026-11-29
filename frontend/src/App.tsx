@@ -1,45 +1,96 @@
 
-import { useSpeechSynthesis } from './hooks/useSpeechSynthesis'
 import { useState } from 'react'
 import { Mic, MapPin, Bus, Languages, Volume2 } from 'lucide-react'
-import { useSpeechRecognition } from './hooks/useSpeechRecognition'
+import { useSpeechSynthesis } from './hooks/useSpeechSynthesis'
+import { useVoiceRecorder } from './hooks/useVoiceRecorder'
+import { sendVoiceMessage } from './services/voiceService'
 import './App.css'
 
-const languageCodes: Record<string, string> = {
-  English: 'en-IN',
-  Kannada: 'kn-IN',
-  Hindi: 'hi-IN',
-  Malayalam: 'ml-IN',
+const languageCodes: Record<string, 'en' | 'kn' | 'hi' | 'ml'> = {
+  English: 'en',
+  Kannada: 'kn',
+  Hindi: 'hi',
+  Malayalam: 'ml',
+}
+
+const speechLocales: Record<string, string> = {
+  en: 'en-IN',
+  kn: 'kn-IN',
+  hi: 'hi-IN',
+  ml: 'ml-IN',
 }
 
 function App() {
-  const { speak, stopSpeaking } = useSpeechSynthesis()
-  const speakTestResponse = () => {
-  const responses: Record<string, string> = {
-    English: 'Hello! Welcome to Community Local Pulse. I can help you find your bus.',
-    Kannada: 'ನಮಸ್ಕಾರ! ನಿಮ್ಮ ಬಸ್ ಹುಡುಕಲು ನಾನು ಸಹಾಯ ಮಾಡುತ್ತೇನೆ.',
-    Hindi: 'नमस्ते! मैं आपकी बस ढूँढने में मदद कर सकता हूँ।',
-    Malayalam: 'നമസ്കാരം! നിങ്ങളുടെ ബസ് കണ്ടെത്താൻ ഞാൻ സഹായിക്കാം.',
-  }
-
-  speak(responses[language] || responses.English, languageCodes[language])
- }
-
   const [language, setLanguage] = useState('English')
+  const [answer, setAnswer] = useState('')
+  const [sessionId, setSessionId] = useState<string | undefined>()
+  const [isProcessing, setIsProcessing] = useState(false)
+  const [voiceError, setVoiceError] = useState('')
+
+  const { speak, stopSpeaking } = useSpeechSynthesis()
 
   const {
-    isListening,
-    transcript,
-    error,
-    startListening,
-    stopListening,
-  } = useSpeechRecognition()
+    isRecording,
+    startRecording,
+    stopRecording,
+    error: recorderError,
+  } = useVoiceRecorder()
 
-  const handleMicrophoneClick = () => {
-    if (isListening) {
-      stopListening()
-    } else {
-      startListening(languageCodes[language])
+  const handleMicrophoneClick = async () => {
+    setVoiceError('')
+    stopSpeaking()
+
+    if (!isRecording) {
+      setAnswer('')
+      await startRecording()
+      return
+    }
+
+    try {
+      setIsProcessing(true)
+
+      const audioBlob = await stopRecording()
+
+      if (!audioBlob || audioBlob.size === 0) {
+        throw new Error('No audio was recorded. Please try again.')
+      }
+
+      const response = await sendVoiceMessage({
+        audio: audioBlob,
+        language: languageCodes[language],
+        session_id: sessionId,
+      })
+
+      setAnswer(response.answer)
+      setSessionId(response.session_id)
+
+      if (response.audio_base64) {
+        try {
+          const audio = new Audio(
+            `data:${response.audio_mime_type || 'audio/mpeg'};base64,${response.audio_base64}`
+          )
+
+          await audio.play()
+        } catch {
+          const locale =
+            speechLocales[response.language] || speechLocales[languageCodes[language]]
+
+          speak(response.answer, locale)
+        }
+      } else {
+        const locale =
+          speechLocales[response.language] || speechLocales[languageCodes[language]]
+
+        speak(response.answer, locale)
+      }
+    } catch (err) {
+      setVoiceError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to process your voice request.'
+      )
+    } finally {
+      setIsProcessing(false)
     }
   }
 
@@ -59,6 +110,7 @@ function App() {
           <select
             value={language}
             onChange={(event) => setLanguage(event.target.value)}
+            disabled={isRecording || isProcessing}
           >
             <option>English</option>
             <option>Kannada</option>
@@ -74,47 +126,50 @@ function App() {
         <p>Speak naturally and get public transport information.</p>
 
         <button
-          className={`mic-button ${isListening ? 'active' : ''}`}
+          className={`mic-button ${isRecording ? 'active' : ''}`}
           onClick={handleMicrophoneClick}
-          aria-label={isListening ? 'Stop listening' : 'Start listening'}
+          disabled={isProcessing}
+          aria-label={
+            isRecording ? 'Stop recording' : 'Start recording'
+          }
         >
           <Mic size={34} />
         </button>
-        <button onClick={speakTestResponse}>
-         Test Voice Response
-        </button>
 
-        <button onClick={stopSpeaking}>
-         Stop Speaking
-        </button>
-
-        <p className="mic-label">
-          {isListening ? 'Listening... Speak now' : 'Tap to start speaking'}
+        <p className="mic-label" aria-live="polite">
+          {isRecording
+            ? 'Recording... Tap to send your question'
+            : isProcessing
+              ? 'Processing your question...'
+              : 'Tap the microphone and speak'}
         </p>
 
-        {transcript && (
-          <div className="speech-result">
-            <strong>You said:</strong>
-            <p>{transcript}</p>
-          </div>
+        {(recorderError || voiceError) && (
+          <p className="speech-error" role="alert">
+            {recorderError || voiceError}
+          </p>
         )}
 
-        {error && (
-          <p className="speech-error" role="alert">
-            {error}
-          </p>
+        {answer && (
+          <div className="speech-result" aria-live="polite">
+            <strong>Assistant response:</strong>
+            <p>{answer}</p>
+            <button onClick={stopSpeaking}>
+              Stop browser speech
+            </button>
+          </div>
         )}
 
         <p className="voice-note">
           <Volume2 size={16} />
-          Speech recognition is enabled. Spoken bus responses are coming next.
+          Your assistant speaks its response and displays it on screen.
         </p>
       </section>
 
       <section className="information">
         <div className="section-heading">
           <h2>Bus information</h2>
-          <span>Backend connection pending</span>
+          <span>Connecting to backend</span>
         </div>
 
         <div className="info-card">
