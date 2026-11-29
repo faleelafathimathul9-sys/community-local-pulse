@@ -259,7 +259,10 @@ async def audio_query(
         audio.content_type or ""
     ).split(";")[0].lower()
 
-    if mime_type not in ALLOWED_AUDIO_TYPES:
+    if mime_type in ("audio/x-m4a", "audio/m4a"):
+        mime_type = "audio/mp4"
+
+    if mime_type not in ALLOWED_AUDIO_TYPES and mime_type != "audio/mp4":
 
         await audio.close()
 
