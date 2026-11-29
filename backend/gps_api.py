@@ -8,6 +8,8 @@ from database import get_db
 from models import Journey, GPSLocation, Conductor
 from journey_api import get_current_conductor
 
+from geofence import detect_bus_stop
+
 router = APIRouter(
     prefix="/api/gps",
     tags=["GPS Tracking"]
@@ -126,6 +128,13 @@ def get_latest_location(
         else "Stale"
     )
 
+    stop_information = detect_bus_stop(
+        db,
+        journey.route_id,
+        location.latitude,
+        location.longitude
+    )
+
     return {
         "journey_id": journey.id,
         "bus_number": journey.bus_number,
@@ -133,5 +142,14 @@ def get_latest_location(
         "longitude": location.longitude,
         "recorded_at": recorded_at,
         "age_seconds": age_seconds,
-        "gps_status": gps_status
+        "gps_status": gps_status,
+        "stop_information": (
+            stop_information
+            if gps_status == "Recent"
+            else {
+                "stop_status": "Location is stale",
+                "current_stop": None,
+                "last_known_stop_information": stop_information
+            }
+        )
     }
