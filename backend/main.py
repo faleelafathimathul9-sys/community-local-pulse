@@ -288,7 +288,7 @@ def application_status():
 
     moss_configured = all([
         os.getenv("MOSS_PROJECT_ID", "").strip(),
-        os.getenv("MOSS_API_KEY", "").strip(),
+        os.getenv("MOSS_PROJECT_KEY", "").strip(),
         os.getenv("MOSS_INDEX_NAME", "").strip()
     ])
 

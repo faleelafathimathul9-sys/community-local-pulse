@@ -1,0 +1,1017 @@
+﻿{
+    "openapi":  "3.1.0",
+    "info":  {
+                 "title":  "Community Local Pulse",
+                 "description":  "Intelligent multilingual voice-first public transport assistant",
+                 "version":  "1.0.0"
+             },
+    "paths":  {
+                  "/api/routes":  {
+                                      "get":  {
+                                                  "tags":  [
+                                                               "Bus Routes"
+                                                           ],
+                                                  "summary":  "Get Routes",
+                                                  "operationId":  "get_routes_api_routes_get",
+                                                  "responses":  {
+                                                                    "200":  {
+                                                                                "description":  "Successful Response",
+                                                                                "content":  {
+                                                                                                "application/json":  {
+                                                                                                                         "schema":  {
+
+                                                                                                                                    }
+                                                                                                                     }
+                                                                                            }
+                                                                            }
+                                                                }
+                                              }
+                                  },
+                  "/api/routes/{route_id}/stops":  {
+                                                       "get":  {
+                                                                   "tags":  [
+                                                                                "Bus Routes"
+                                                                            ],
+                                                                   "summary":  "Get Route Stops",
+                                                                   "operationId":  "get_route_stops_api_routes__route_id__stops_get",
+                                                                   "parameters":  [
+                                                                                      {
+                                                                                          "name":  "route_id",
+                                                                                          "in":  "path",
+                                                                                          "required":  true,
+                                                                                          "schema":  {
+                                                                                                         "type":  "integer",
+                                                                                                         "title":  "Route Id"
+                                                                                                     }
+                                                                                      }
+                                                                                  ],
+                                                                   "responses":  {
+                                                                                     "200":  {
+                                                                                                 "description":  "Successful Response",
+                                                                                                 "content":  {
+                                                                                                                 "application/json":  {
+                                                                                                                                          "schema":  {
+
+                                                                                                                                                     }
+                                                                                                                                      }
+                                                                                                             }
+                                                                                             },
+                                                                                     "422":  {
+                                                                                                 "description":  "Validation Error",
+                                                                                                 "content":  {
+                                                                                                                 "application/json":  {
+                                                                                                                                          "schema":  {
+                                                                                                                                                         "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                     }
+                                                                                                                                      }
+                                                                                                             }
+                                                                                             }
+                                                                                 }
+                                                               }
+                                                   },
+                  "/api/auth/login":  {
+                                          "post":  {
+                                                       "tags":  [
+                                                                    "Authentication"
+                                                                ],
+                                                       "summary":  "Conductor Login",
+                                                       "operationId":  "conductor_login_api_auth_login_post",
+                                                       "requestBody":  {
+                                                                           "content":  {
+                                                                                           "application/json":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/LoginRequest"
+                                                                                                                               }
+                                                                                                                }
+                                                                                       },
+                                                                           "required":  true
+                                                                       },
+                                                       "responses":  {
+                                                                         "200":  {
+                                                                                     "description":  "Successful Response",
+                                                                                     "content":  {
+                                                                                                     "application/json":  {
+                                                                                                                              "schema":  {
+
+                                                                                                                                         }
+                                                                                                                          }
+                                                                                                 }
+                                                                                 },
+                                                                         "422":  {
+                                                                                     "description":  "Validation Error",
+                                                                                     "content":  {
+                                                                                                     "application/json":  {
+                                                                                                                              "schema":  {
+                                                                                                                                             "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                         }
+                                                                                                                          }
+                                                                                                 }
+                                                                                 }
+                                                                     }
+                                                   }
+                                      },
+                  "/api/auth/refresh":  {
+                                            "post":  {
+                                                         "tags":  [
+                                                                      "Authentication"
+                                                                  ],
+                                                         "summary":  "Refresh Authentication",
+                                                         "operationId":  "refresh_authentication_api_auth_refresh_post",
+                                                         "requestBody":  {
+                                                                             "content":  {
+                                                                                             "application/json":  {
+                                                                                                                      "schema":  {
+                                                                                                                                     "$ref":  "#/components/schemas/RefreshRequest"
+                                                                                                                                 }
+                                                                                                                  }
+                                                                                         },
+                                                                             "required":  true
+                                                                         },
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "Successful Response",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+
+                                                                                                                                           }
+                                                                                                                            }
+                                                                                                   }
+                                                                                   },
+                                                                           "422":  {
+                                                                                       "description":  "Validation Error",
+                                                                                       "content":  {
+                                                                                                       "application/json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                           }
+                                                                                                                            }
+                                                                                                   }
+                                                                                   }
+                                                                       }
+                                                     }
+                                        },
+                  "/api/journeys/start":  {
+                                              "post":  {
+                                                           "tags":  [
+                                                                        "Bus Journeys"
+                                                                    ],
+                                                           "summary":  "Start Journey",
+                                                           "operationId":  "start_journey_api_journeys_start_post",
+                                                           "requestBody":  {
+                                                                               "content":  {
+                                                                                               "application/json":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/StartJourneyRequest"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                           },
+                                                                               "required":  true
+                                                                           },
+                                                           "responses":  {
+                                                                             "201":  {
+                                                                                         "description":  "Successful Response",
+                                                                                         "content":  {
+                                                                                                         "application/json":  {
+                                                                                                                                  "schema":  {
+
+                                                                                                                                             }
+                                                                                                                              }
+                                                                                                     }
+                                                                                     },
+                                                                             "422":  {
+                                                                                         "description":  "Validation Error",
+                                                                                         "content":  {
+                                                                                                         "application/json":  {
+                                                                                                                                  "schema":  {
+                                                                                                                                                 "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                             }
+                                                                                                                              }
+                                                                                                     }
+                                                                                     }
+                                                                         },
+                                                           "security":  [
+                                                                            {
+                                                                                "HTTPBearer":  [
+
+                                                                                               ]
+                                                                            }
+                                                                        ]
+                                                       }
+                                          },
+                  "/api/journeys/active":  {
+                                               "get":  {
+                                                           "tags":  [
+                                                                        "Bus Journeys"
+                                                                    ],
+                                                           "summary":  "Get Active Journeys",
+                                                           "operationId":  "get_active_journeys_api_journeys_active_get",
+                                                           "responses":  {
+                                                                             "200":  {
+                                                                                         "description":  "Successful Response",
+                                                                                         "content":  {
+                                                                                                         "application/json":  {
+                                                                                                                                  "schema":  {
+
+                                                                                                                                             }
+                                                                                                                              }
+                                                                                                     }
+                                                                                     }
+                                                                         }
+                                                       }
+                                           },
+                  "/api/journeys/{journey_id}/end":  {
+                                                         "post":  {
+                                                                      "tags":  [
+                                                                                   "Bus Journeys"
+                                                                               ],
+                                                                      "summary":  "End Journey",
+                                                                      "operationId":  "end_journey_api_journeys__journey_id__end_post",
+                                                                      "security":  [
+                                                                                       {
+                                                                                           "HTTPBearer":  [
+
+                                                                                                          ]
+                                                                                       }
+                                                                                   ],
+                                                                      "parameters":  [
+                                                                                         {
+                                                                                             "name":  "journey_id",
+                                                                                             "in":  "path",
+                                                                                             "required":  true,
+                                                                                             "schema":  {
+                                                                                                            "type":  "integer",
+                                                                                                            "title":  "Journey Id"
+                                                                                                        }
+                                                                                         }
+                                                                                     ],
+                                                                      "responses":  {
+                                                                                        "200":  {
+                                                                                                    "description":  "Successful Response",
+                                                                                                    "content":  {
+                                                                                                                    "application/json":  {
+                                                                                                                                             "schema":  {
+
+                                                                                                                                                        }
+                                                                                                                                         }
+                                                                                                                }
+                                                                                                },
+                                                                                        "422":  {
+                                                                                                    "description":  "Validation Error",
+                                                                                                    "content":  {
+                                                                                                                    "application/json":  {
+                                                                                                                                             "schema":  {
+                                                                                                                                                            "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                        }
+                                                                                                                                         }
+                                                                                                                }
+                                                                                                }
+                                                                                    }
+                                                                  }
+                                                     },
+                  "/api/gps/{journey_id}/update":  {
+                                                       "post":  {
+                                                                    "tags":  [
+                                                                                 "GPS Tracking"
+                                                                             ],
+                                                                    "summary":  "Update Gps",
+                                                                    "operationId":  "update_gps_api_gps__journey_id__update_post",
+                                                                    "security":  [
+                                                                                     {
+                                                                                         "HTTPBearer":  [
+
+                                                                                                        ]
+                                                                                     }
+                                                                                 ],
+                                                                    "parameters":  [
+                                                                                       {
+                                                                                           "name":  "journey_id",
+                                                                                           "in":  "path",
+                                                                                           "required":  true,
+                                                                                           "schema":  {
+                                                                                                          "type":  "integer",
+                                                                                                          "title":  "Journey Id"
+                                                                                                      }
+                                                                                       }
+                                                                                   ],
+                                                                    "requestBody":  {
+                                                                                        "required":  true,
+                                                                                        "content":  {
+                                                                                                        "application/json":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "$ref":  "#/components/schemas/GPSUpdateRequest"
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                    }
+                                                                                    },
+                                                                    "responses":  {
+                                                                                      "201":  {
+                                                                                                  "description":  "Successful Response",
+                                                                                                  "content":  {
+                                                                                                                  "application/json":  {
+                                                                                                                                           "schema":  {
+
+                                                                                                                                                      }
+                                                                                                                                       }
+                                                                                                              }
+                                                                                              },
+                                                                                      "422":  {
+                                                                                                  "description":  "Validation Error",
+                                                                                                  "content":  {
+                                                                                                                  "application/json":  {
+                                                                                                                                           "schema":  {
+                                                                                                                                                          "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                      }
+                                                                                                                                       }
+                                                                                                              }
+                                                                                              }
+                                                                                  }
+                                                                }
+                                                   },
+                  "/api/gps/{journey_id}/latest":  {
+                                                       "get":  {
+                                                                   "tags":  [
+                                                                                "GPS Tracking"
+                                                                            ],
+                                                                   "summary":  "Get Latest Location",
+                                                                   "operationId":  "get_latest_location_api_gps__journey_id__latest_get",
+                                                                   "parameters":  [
+                                                                                      {
+                                                                                          "name":  "journey_id",
+                                                                                          "in":  "path",
+                                                                                          "required":  true,
+                                                                                          "schema":  {
+                                                                                                         "type":  "integer",
+                                                                                                         "title":  "Journey Id"
+                                                                                                     }
+                                                                                      }
+                                                                                  ],
+                                                                   "responses":  {
+                                                                                     "200":  {
+                                                                                                 "description":  "Successful Response",
+                                                                                                 "content":  {
+                                                                                                                 "application/json":  {
+                                                                                                                                          "schema":  {
+
+                                                                                                                                                     }
+                                                                                                                                      }
+                                                                                                             }
+                                                                                             },
+                                                                                     "422":  {
+                                                                                                 "description":  "Validation Error",
+                                                                                                 "content":  {
+                                                                                                                 "application/json":  {
+                                                                                                                                          "schema":  {
+                                                                                                                                                         "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                     }
+                                                                                                                                      }
+                                                                                                             }
+                                                                                             }
+                                                                                 }
+                                                               }
+                                                   },
+                  "/api/gps/{journey_id}/sync":  {
+                                                     "post":  {
+                                                                  "tags":  [
+                                                                               "GPS Tracking"
+                                                                           ],
+                                                                  "summary":  "Synchronize Gps",
+                                                                  "operationId":  "synchronize_gps_api_gps__journey_id__sync_post",
+                                                                  "security":  [
+                                                                                   {
+                                                                                       "HTTPBearer":  [
+
+                                                                                                      ]
+                                                                                   }
+                                                                               ],
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "journey_id",
+                                                                                         "in":  "path",
+                                                                                         "required":  true,
+                                                                                         "schema":  {
+                                                                                                        "type":  "integer",
+                                                                                                        "title":  "Journey Id"
+                                                                                                    }
+                                                                                     }
+                                                                                 ],
+                                                                  "requestBody":  {
+                                                                                      "required":  true,
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/GPSBatchRequest"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  },
+                                                                  "responses":  {
+                                                                                    "200":  {
+                                                                                                "description":  "Successful Response",
+                                                                                                "content":  {
+                                                                                                                "application/json":  {
+                                                                                                                                         "schema":  {
+
+                                                                                                                                                    }
+                                                                                                                                     }
+                                                                                                            }
+                                                                                            },
+                                                                                    "422":  {
+                                                                                                "description":  "Validation Error",
+                                                                                                "content":  {
+                                                                                                                "application/json":  {
+                                                                                                                                         "schema":  {
+                                                                                                                                                        "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                    }
+                                                                                                                                     }
+                                                                                                            }
+                                                                                            }
+                                                                                }
+                                                              }
+                                                 },
+                  "/api/passenger/route/{route_number}":  {
+                                                              "get":  {
+                                                                          "tags":  [
+                                                                                       "Passenger Information"
+                                                                                   ],
+                                                                          "summary":  "Get Passenger Information",
+                                                                          "operationId":  "get_passenger_information_api_passenger_route__route_number__get",
+                                                                          "parameters":  [
+                                                                                             {
+                                                                                                 "name":  "route_number",
+                                                                                                 "in":  "path",
+                                                                                                 "required":  true,
+                                                                                                 "schema":  {
+                                                                                                                "type":  "string",
+                                                                                                                "title":  "Route Number"
+                                                                                                            }
+                                                                                             }
+                                                                                         ],
+                                                                          "responses":  {
+                                                                                            "200":  {
+                                                                                                        "description":  "Successful Response",
+                                                                                                        "content":  {
+                                                                                                                        "application/json":  {
+                                                                                                                                                 "schema":  {
+
+                                                                                                                                                            }
+                                                                                                                                             }
+                                                                                                                    }
+                                                                                                    },
+                                                                                            "422":  {
+                                                                                                        "description":  "Validation Error",
+                                                                                                        "content":  {
+                                                                                                                        "application/json":  {
+                                                                                                                                                 "schema":  {
+                                                                                                                                                                "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                            }
+                                                                                                                                             }
+                                                                                                                    }
+                                                                                                    }
+                                                                                        }
+                                                                      }
+                                                          },
+                  "/api/voice/status":  {
+                                            "get":  {
+                                                        "tags":  [
+                                                                     "Intelligent Voice Agent"
+                                                                 ],
+                                                        "summary":  "Voice Status",
+                                                        "operationId":  "voice_status_api_voice_status_get",
+                                                        "responses":  {
+                                                                          "200":  {
+                                                                                      "description":  "Successful Response",
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  }
+                                                                      }
+                                                    }
+                                        },
+                  "/api/voice/languages":  {
+                                               "get":  {
+                                                           "tags":  [
+                                                                        "Intelligent Voice Agent"
+                                                                    ],
+                                                           "summary":  "Supported Languages",
+                                                           "operationId":  "supported_languages_api_voice_languages_get",
+                                                           "responses":  {
+                                                                             "200":  {
+                                                                                         "description":  "Successful Response",
+                                                                                         "content":  {
+                                                                                                         "application/json":  {
+                                                                                                                                  "schema":  {
+
+                                                                                                                                             }
+                                                                                                                              }
+                                                                                                     }
+                                                                                     }
+                                                                         }
+                                                       }
+                                           },
+                  "/api/voice/query":  {
+                                           "post":  {
+                                                        "tags":  [
+                                                                     "Intelligent Voice Agent"
+                                                                 ],
+                                                        "summary":  "Text Query",
+                                                        "operationId":  "text_query_api_voice_query_post",
+                                                        "requestBody":  {
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/TextQueryRequest"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        },
+                                                                            "required":  true
+                                                                        },
+                                                        "responses":  {
+                                                                          "200":  {
+                                                                                      "description":  "Successful Response",
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  },
+                                                                          "422":  {
+                                                                                      "description":  "Validation Error",
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  }
+                                                                      }
+                                                    }
+                                       },
+                  "/api/voice/audio":  {
+                                           "post":  {
+                                                        "tags":  [
+                                                                     "Intelligent Voice Agent"
+                                                                 ],
+                                                        "summary":  "Audio Query",
+                                                        "operationId":  "audio_query_api_voice_audio_post",
+                                                        "requestBody":  {
+                                                                            "content":  {
+                                                                                            "multipart/form-data":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/Body_audio_query_api_voice_audio_post"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                        },
+                                                                            "required":  true
+                                                                        },
+                                                        "responses":  {
+                                                                          "200":  {
+                                                                                      "description":  "Successful Response",
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  },
+                                                                          "422":  {
+                                                                                      "description":  "Validation Error",
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  }
+                                                                      }
+                                                    }
+                                       },
+                  "/api/voice/speak":  {
+                                           "post":  {
+                                                        "tags":  [
+                                                                     "Intelligent Voice Agent"
+                                                                 ],
+                                                        "summary":  "Speak Text",
+                                                        "operationId":  "speak_text_api_voice_speak_post",
+                                                        "requestBody":  {
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/SpeechRequest"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        },
+                                                                            "required":  true
+                                                                        },
+                                                        "responses":  {
+                                                                          "200":  {
+                                                                                      "description":  "Successful Response",
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  },
+                                                                          "422":  {
+                                                                                      "description":  "Validation Error",
+                                                                                      "content":  {
+                                                                                                      "application/json":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                          }
+                                                                                                                           }
+                                                                                                  }
+                                                                                  }
+                                                                      }
+                                                    }
+                                       },
+                  "/api/voice/session/{session_id}":  {
+                                                          "delete":  {
+                                                                         "tags":  [
+                                                                                      "Intelligent Voice Agent"
+                                                                                  ],
+                                                                         "summary":  "Clear Conversation",
+                                                                         "operationId":  "clear_conversation_api_voice_session__session_id__delete",
+                                                                         "parameters":  [
+                                                                                            {
+                                                                                                "name":  "session_id",
+                                                                                                "in":  "path",
+                                                                                                "required":  true,
+                                                                                                "schema":  {
+                                                                                                               "type":  "string",
+                                                                                                               "title":  "Session Id"
+                                                                                                           }
+                                                                                            }
+                                                                                        ],
+                                                                         "responses":  {
+                                                                                           "200":  {
+                                                                                                       "description":  "Successful Response",
+                                                                                                       "content":  {
+                                                                                                                       "application/json":  {
+                                                                                                                                                "schema":  {
+
+                                                                                                                                                           }
+                                                                                                                                            }
+                                                                                                                   }
+                                                                                                   },
+                                                                                           "422":  {
+                                                                                                       "description":  "Validation Error",
+                                                                                                       "content":  {
+                                                                                                                       "application/json":  {
+                                                                                                                                                "schema":  {
+                                                                                                                                                               "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                                           }
+                                                                                                                                            }
+                                                                                                                   }
+                                                                                                   }
+                                                                                       }
+                                                                     }
+                                                      },
+                  "/":  {
+                            "get":  {
+                                        "summary":  "Home",
+                                        "operationId":  "home__get",
+                                        "responses":  {
+                                                          "200":  {
+                                                                      "description":  "Successful Response",
+                                                                      "content":  {
+                                                                                      "application/json":  {
+                                                                                                               "schema":  {
+
+                                                                                                                          }
+                                                                                                           }
+                                                                                  }
+                                                                  }
+                                                      }
+                                    }
+                        },
+                  "/health":  {
+                                  "get":  {
+                                              "summary":  "Health Check",
+                                              "operationId":  "health_check_health_get",
+                                              "responses":  {
+                                                                "200":  {
+                                                                            "description":  "Successful Response",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        }
+                                                            }
+                                          }
+                              },
+                  "/api/status":  {
+                                      "get":  {
+                                                  "summary":  "Application Status",
+                                                  "operationId":  "application_status_api_status_get",
+                                                  "responses":  {
+                                                                    "200":  {
+                                                                                "description":  "Successful Response",
+                                                                                "content":  {
+                                                                                                "application/json":  {
+                                                                                                                         "schema":  {
+
+                                                                                                                                    }
+                                                                                                                     }
+                                                                                            }
+                                                                            }
+                                                                }
+                                              }
+                                  }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "Body_audio_query_api_voice_audio_post":  {
+                                                                                     "properties":  {
+                                                                                                        "audio":  {
+                                                                                                                      "type":  "string",
+                                                                                                                      "contentMediaType":  "application/octet-stream",
+                                                                                                                      "title":  "Audio"
+                                                                                                                  },
+                                                                                                        "session_id":  {
+                                                                                                                           "anyOf":  [
+                                                                                                                                         {
+                                                                                                                                             "type":  "string"
+                                                                                                                                         },
+                                                                                                                                         {
+                                                                                                                                             "type":  "null"
+                                                                                                                                         }
+                                                                                                                                     ],
+                                                                                                                           "title":  "Session Id"
+                                                                                                                       },
+                                                                                                        "language":  {
+                                                                                                                         "type":  "string",
+                                                                                                                         "title":  "Language",
+                                                                                                                         "default":  "auto"
+                                                                                                                     },
+                                                                                                        "route_number":  {
+                                                                                                                             "anyOf":  [
+                                                                                                                                           {
+                                                                                                                                               "type":  "string"
+                                                                                                                                           },
+                                                                                                                                           {
+                                                                                                                                               "type":  "null"
+                                                                                                                                           }
+                                                                                                                                       ],
+                                                                                                                             "title":  "Route Number"
+                                                                                                                         }
+                                                                                                    },
+                                                                                     "type":  "object",
+                                                                                     "required":  [
+                                                                                                      "audio"
+                                                                                                  ],
+                                                                                     "title":  "Body_audio_query_api_voice_audio_post"
+                                                                                 },
+                                       "GPSBatchRequest":  {
+                                                               "properties":  {
+                                                                                  "locations":  {
+                                                                                                    "items":  {
+                                                                                                                  "$ref":  "#/components/schemas/GPSUpdateRequest"
+                                                                                                              },
+                                                                                                    "type":  "array",
+                                                                                                    "maxItems":  500,
+                                                                                                    "minItems":  1,
+                                                                                                    "title":  "Locations"
+                                                                                                }
+                                                                              },
+                                                               "type":  "object",
+                                                               "required":  [
+                                                                                "locations"
+                                                                            ],
+                                                               "title":  "GPSBatchRequest"
+                                                           },
+                                       "GPSUpdateRequest":  {
+                                                                "properties":  {
+                                                                                   "latitude":  {
+                                                                                                    "type":  "number",
+                                                                                                    "maximum":  90.0,
+                                                                                                    "minimum":  -90.0,
+                                                                                                    "title":  "Latitude"
+                                                                                                },
+                                                                                   "longitude":  {
+                                                                                                     "type":  "number",
+                                                                                                     "maximum":  180.0,
+                                                                                                     "minimum":  -180.0,
+                                                                                                     "title":  "Longitude"
+                                                                                                 },
+                                                                                   "captured_at":  {
+                                                                                                       "anyOf":  [
+                                                                                                                     {
+                                                                                                                         "type":  "string",
+                                                                                                                         "format":  "date-time"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "type":  "null"
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                       "title":  "Captured At"
+                                                                                                   }
+                                                                               },
+                                                                "type":  "object",
+                                                                "required":  [
+                                                                                 "latitude",
+                                                                                 "longitude"
+                                                                             ],
+                                                                "title":  "GPSUpdateRequest"
+                                                            },
+                                       "HTTPValidationError":  {
+                                                                   "properties":  {
+                                                                                      "detail":  {
+                                                                                                     "items":  {
+                                                                                                                   "$ref":  "#/components/schemas/ValidationError"
+                                                                                                               },
+                                                                                                     "type":  "array",
+                                                                                                     "title":  "Detail"
+                                                                                                 }
+                                                                                  },
+                                                                   "type":  "object",
+                                                                   "title":  "HTTPValidationError"
+                                                               },
+                                       "LoginRequest":  {
+                                                            "properties":  {
+                                                                               "employee_id":  {
+                                                                                                   "type":  "string",
+                                                                                                   "maxLength":  100,
+                                                                                                   "minLength":  1,
+                                                                                                   "title":  "Employee Id"
+                                                                                               },
+                                                                               "password":  {
+                                                                                                "type":  "string",
+                                                                                                "maxLength":  128,
+                                                                                                "minLength":  1,
+                                                                                                "title":  "Password"
+                                                                                            }
+                                                                           },
+                                                            "type":  "object",
+                                                            "required":  [
+                                                                             "employee_id",
+                                                                             "password"
+                                                                         ],
+                                                            "title":  "LoginRequest"
+                                                        },
+                                       "RefreshRequest":  {
+                                                              "properties":  {
+                                                                                 "refresh_token":  {
+                                                                                                       "type":  "string",
+                                                                                                       "maxLength":  4096,
+                                                                                                       "minLength":  1,
+                                                                                                       "title":  "Refresh Token"
+                                                                                                   }
+                                                                             },
+                                                              "type":  "object",
+                                                              "required":  [
+                                                                               "refresh_token"
+                                                                           ],
+                                                              "title":  "RefreshRequest"
+                                                          },
+                                       "SpeechRequest":  {
+                                                             "properties":  {
+                                                                                "text":  {
+                                                                                             "type":  "string",
+                                                                                             "maxLength":  4000,
+                                                                                             "minLength":  1,
+                                                                                             "title":  "Text"
+                                                                                         },
+                                                                                "language":  {
+                                                                                                 "type":  "string",
+                                                                                                 "title":  "Language",
+                                                                                                 "default":  "en"
+                                                                                             }
+                                                                            },
+                                                             "type":  "object",
+                                                             "required":  [
+                                                                              "text"
+                                                                          ],
+                                                             "title":  "SpeechRequest"
+                                                         },
+                                       "StartJourneyRequest":  {
+                                                                   "properties":  {
+                                                                                      "route_id":  {
+                                                                                                       "type":  "integer",
+                                                                                                       "exclusiveMinimum":  0.0,
+                                                                                                       "title":  "Route Id"
+                                                                                                   },
+                                                                                      "bus_number":  {
+                                                                                                         "type":  "string",
+                                                                                                         "maxLength":  30,
+                                                                                                         "minLength":  1,
+                                                                                                         "title":  "Bus Number"
+                                                                                                     }
+                                                                                  },
+                                                                   "type":  "object",
+                                                                   "required":  [
+                                                                                    "route_id",
+                                                                                    "bus_number"
+                                                                                ],
+                                                                   "title":  "StartJourneyRequest"
+                                                               },
+                                       "TextQueryRequest":  {
+                                                                "properties":  {
+                                                                                   "question":  {
+                                                                                                    "type":  "string",
+                                                                                                    "maxLength":  2000,
+                                                                                                    "minLength":  1,
+                                                                                                    "title":  "Question"
+                                                                                                },
+                                                                                   "session_id":  {
+                                                                                                      "anyOf":  [
+                                                                                                                    {
+                                                                                                                        "type":  "string"
+                                                                                                                    },
+                                                                                                                    {
+                                                                                                                        "type":  "null"
+                                                                                                                    }
+                                                                                                                ],
+                                                                                                      "title":  "Session Id"
+                                                                                                  },
+                                                                                   "language":  {
+                                                                                                    "type":  "string",
+                                                                                                    "title":  "Language",
+                                                                                                    "default":  "auto"
+                                                                                                },
+                                                                                   "route_number":  {
+                                                                                                        "anyOf":  [
+                                                                                                                      {
+                                                                                                                          "type":  "string"
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "type":  "null"
+                                                                                                                      }
+                                                                                                                  ],
+                                                                                                        "title":  "Route Number"
+                                                                                                    },
+                                                                                   "speak":  {
+                                                                                                 "type":  "boolean",
+                                                                                                 "title":  "Speak",
+                                                                                                 "default":  true
+                                                                                             }
+                                                                               },
+                                                                "type":  "object",
+                                                                "required":  [
+                                                                                 "question"
+                                                                             ],
+                                                                "title":  "TextQueryRequest"
+                                                            },
+                                       "ValidationError":  {
+                                                               "properties":  {
+                                                                                  "loc":  {
+                                                                                              "items":  {
+                                                                                                            "anyOf":  [
+                                                                                                                          {
+                                                                                                                              "type":  "string"
+                                                                                                                          },
+                                                                                                                          {
+                                                                                                                              "type":  "integer"
+                                                                                                                          }
+                                                                                                                      ]
+                                                                                                        },
+                                                                                              "type":  "array",
+                                                                                              "title":  "Location"
+                                                                                          },
+                                                                                  "msg":  {
+                                                                                              "type":  "string",
+                                                                                              "title":  "Message"
+                                                                                          },
+                                                                                  "type":  {
+                                                                                               "type":  "string",
+                                                                                               "title":  "Error Type"
+                                                                                           },
+                                                                                  "input":  {
+                                                                                                "title":  "Input"
+                                                                                            },
+                                                                                  "ctx":  {
+                                                                                              "type":  "object",
+                                                                                              "title":  "Context"
+                                                                                          }
+                                                                              },
+                                                               "type":  "object",
+                                                               "required":  [
+                                                                                "loc",
+                                                                                "msg",
+                                                                                "type"
+                                                                            ],
+                                                               "title":  "ValidationError"
+                                                           }
+                                   },
+                       "securitySchemes":  {
+                                               "HTTPBearer":  {
+                                                                  "type":  "http",
+                                                                  "scheme":  "bearer"
+                                                              }
+                                           }
+                   }
+}

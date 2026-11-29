@@ -1,4 +1,4 @@
-
+﻿
 import os
 import time
 import json
@@ -239,7 +239,7 @@ def get_model():
 
     return os.getenv(
         "GEMINI_MODEL",
-        "gemini-2.5-flash"
+        "gemini-3.5-flash-lite"
     )
 
 
@@ -397,3 +397,5 @@ def process_passenger_query(
 
     finally:
         client.close()
+
+

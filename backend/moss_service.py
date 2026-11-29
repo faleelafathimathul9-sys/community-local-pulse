@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 async def retrieve_documents(query: str):
 
     project_id = os.getenv("MOSS_PROJECT_ID")
-    project_key = os.getenv("MOSS_API_KEY")
+    project_key = os.getenv("MOSS_PROJECT_KEY")
 
     index_name = os.getenv(
         "MOSS_INDEX_NAME",
