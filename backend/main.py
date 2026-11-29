@@ -29,3 +29,11 @@ app.include_router(route_router)
 from auth_api import router as auth_router
 
 app.include_router(auth_router)
+
+from journey_api import router as journey_router
+
+app.include_router(journey_router)
+
+from gps_api import router as gps_router
+
+app.include_router(gps_router)
