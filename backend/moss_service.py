@@ -1,7 +1,7 @@
+
 import os
 import asyncio
 import logging
-import threading
 
 from dotenv import load_dotenv
 
@@ -9,16 +9,8 @@ load_dotenv()
 
 logger = logging.getLogger(__name__)
 
-_client = None
-_loaded = False
-_lock = threading.Lock()
-
 
 async def retrieve_documents(query: str):
-
-    global _client, _loaded
-
-    from moss import MossClient, QueryOptions
 
     project_id = os.getenv("MOSS_PROJECT_ID")
     project_key = os.getenv("MOSS_API_KEY")
@@ -34,20 +26,16 @@ async def retrieve_documents(query: str):
             "documents": []
         }
 
-    if _client is None:
+    from moss import MossClient, QueryOptions
 
-        _client = MossClient(
-            project_id,
-            project_key
-        )
+    client = MossClient(
+        project_id,
+        project_key
+    )
 
-    if not _loaded:
+    await client.load_index(index_name)
 
-        await _client.load_index(index_name)
-
-        _loaded = True
-
-    results = await _client.query(
+    results = await client.query(
         index_name,
         query,
         QueryOptions(top_k=5)
@@ -67,6 +55,7 @@ async def retrieve_documents(query: str):
         "status": "success",
         "source": "Moss",
         "index": index_name,
+        "knowledge_type": "static_reference",
         "documents": documents
     }
 
@@ -82,20 +71,27 @@ def search_transport_knowledge(query: str) -> dict:
     place names, passenger guidance, FAQs, route
     knowledge and civic transport assistance.
 
-    Do not use this tool as a source of live GPS,
+    Retrieved documents are static reference data,
+    not verified real-time transport information.
+
+    Never use this tool as a source of live GPS,
     current bus locations or real-time arrival estimates.
     """
 
+    if not query or not query.strip():
+        return {
+            "status": "invalid_query",
+            "documents": []
+        }
+
     try:
 
-        with _lock:
-
-            return asyncio.run(
-                asyncio.wait_for(
-                    retrieve_documents(query[:1000]),
-                    timeout=20
-                )
+        return asyncio.run(
+            asyncio.wait_for(
+                retrieve_documents(query.strip()[:1000]),
+                timeout=20
             )
+        )
 
     except Exception as exc:
 

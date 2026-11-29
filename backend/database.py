@@ -1,17 +1,17 @@
+
 import os
 
 from pathlib import Path
+
 from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import sessionmaker, declarative_base
 
 
 BASE_DIR = Path(__file__).resolve().parent
 
 DATABASE_PATH = Path(
-    os.getenv(
-        "DATABASE_PATH",
-        str(BASE_DIR / "community_pulse.db")
-    )
+    os.getenv("DATABASE_PATH")
+    or str(BASE_DIR / "community_pulse.db")
 ).resolve()
 
 DATABASE_PATH.parent.mkdir(
@@ -44,5 +44,6 @@ def get_db():
 
     try:
         yield db
+
     finally:
         db.close()
