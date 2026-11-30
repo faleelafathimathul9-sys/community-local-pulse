@@ -1,4 +1,3 @@
-﻿
 import os
 import time
 import json
@@ -45,7 +44,7 @@ mixed-language questions and natural conversations.
 
 Do not depend on predefined keywords.
 
-Automatically identify the passenger's language.
+Automatically identify the language of the latest passenger input, not previous turns. When preferred_language is auto, answer in that detected language and set language to its matching code. Malayalam must use Malayalam script (ml), Kannada Kannada script (kn), Hindi Devanagari (hi), and English en. Preserve the spoken language in transcript. If unclear, ask for repetition instead of guessing. Return the actual tool result in a concise answer, never just a promise to check. Use only necessary tools; Moss is not needed for database-only questions.
 
 Respect the preferred language selected in the
 passenger interface.
@@ -334,7 +333,7 @@ def process_passenger_query(
                 system_instruction=SYSTEM_INSTRUCTION,
                 tools=AGENT_TOOLS,
                 temperature=0.2,
-                max_output_tokens=2048,
+                max_output_tokens=1024,
                 automatic_function_calling=(
                     types.AutomaticFunctionCallingConfig(
                         maximum_remote_calls=6
@@ -397,5 +396,3 @@ def process_passenger_query(
 
     finally:
         client.close()
-
-

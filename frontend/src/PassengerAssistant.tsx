@@ -113,12 +113,14 @@ function App() {
 
   const [trackingError, setTrackingError] = useState('')
 
+  const speechRequest = useRef<AbortController | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
   const { speak, stopSpeaking } = useSpeechSynthesis()
 
   const {
     isRecording,
+    recordedAudio,
     startRecording,
     stopRecording,
     error: recorderError,
@@ -239,11 +241,13 @@ function App() {
 
   useEffect(() => {
     return () => {
+      speechRequest.current?.abort()
       audioRef.current?.pause()
     }
   }, [])
 
   const stopAllAudio = () => {
+    speechRequest.current?.abort()
     audioRef.current?.pause()
     audioRef.current = null
     stopSpeaking()
@@ -257,7 +261,10 @@ function App() {
 
     const locale =
       speechLocales[response.language] || 'en-IN'
-
+    if (speak(response.answer, locale)) {
+      return
+    }
+    
     if (response.audio_base64) {
       try {
         const audio = new Audio(
@@ -270,9 +277,23 @@ function App() {
         speak(response.answer, locale)
       }
     } else {
-      speak(response.answer, locale)
+      const controller = new AbortController()
+      speechRequest.current = controller
+      void api.post('/api/voice/speak', {text: response.answer, language: response.language}, {responseType: 'blob', signal: controller.signal})
+        .then(async result => {
+          if (controller.signal.aborted) return
+          const url = URL.createObjectURL(result.data)
+          const audio = new Audio(url)
+          audioRef.current = audio
+          audio.onended = () => URL.revokeObjectURL(url)
+          audio.onpause = () => URL.revokeObjectURL(url)
+          try { await audio.play() } catch { URL.revokeObjectURL(url); if (!controller.signal.aborted) speak(response.answer, locale) }
+        })
+        .catch(() => { if (!controller.signal.aborted) speak(response.answer, locale) })
     }
   }
+
+  const submittedAudio = useRef<Blob | null>(null)
 
   const handleMicrophoneClick = async () => {
     setVoiceError('')
@@ -284,10 +305,12 @@ function App() {
       return
     }
 
+    await stopRecording()
+  }
+
+  const submitAudio = async (audioBlob: Blob) => {
     try {
       setIsProcessing(true)
-
-      const audioBlob = await stopRecording()
 
       if (!audioBlob || audioBlob.size === 0) {
         throw new Error(
@@ -310,6 +333,8 @@ function App() {
         audioBlob,
         `recording.${extension}`
       )
+
+      formData.append('speak', 'false')
 
       formData.append(
         'language',
@@ -341,6 +366,12 @@ function App() {
     }
   }
 
+  useEffect(() => {
+    if (!recordedAudio || submittedAudio.current === recordedAudio) return
+    submittedAudio.current = recordedAudio
+    void submitAudio(recordedAudio)
+  }, [recordedAudio])
+
   const handleTextQuestion = async () => {
     if (!question.trim() || isProcessing) return
 
@@ -357,7 +388,7 @@ function App() {
           language: languageCodes[language],
           session_id: sessionId,
           route_number: selectedRoute || undefined,
-          speak: true,
+          speak: false,
         }
       )
 
@@ -499,7 +530,7 @@ function App() {
 
         <p className="mic-label" aria-live="polite">
           {isRecording
-            ? 'Recording... Tap to send your question'
+            ? 'Listening... Stops automatically, or tap to send'
             : isProcessing
               ? 'Processing your question...'
               : 'Tap the microphone and speak'}
@@ -635,10 +666,10 @@ function App() {
 
         {passengerInfo?.buses.map(bus => {
           const progress =
-            bus.location.journey_progress
+            bus.location?.journey_progress
 
-          const latitude = bus.location.latitude
-          const longitude = bus.location.longitude
+          const latitude = bus.location?.latitude
+          const longitude = bus.location?.longitude
 
           const hasLocation =
             typeof latitude === 'number' &&
@@ -661,11 +692,11 @@ function App() {
 
                 <p>GPS status: {bus.gps_status}</p>
 
-                {bus.location.recorded_at && (
+                {bus.location?.recorded_at && (
                   <p>
                     Last update:{' '}
                     {new Date(
-                      bus.location.recorded_at
+                      bus.location?.recorded_at
                     ).toLocaleTimeString()}
                   </p>
                 )}

@@ -246,7 +246,9 @@ async def audio_query(
 
     language: str = Form("auto"),
 
-    route_number: str | None = Form(None)
+    route_number: str | None = Form(None),
+
+    speak: bool = Form(True)
 
 ):
 
@@ -307,7 +309,7 @@ async def audio_query(
         route_number=route_number
     )
 
-    return await attach_audio(result)
+    return await attach_audio(result, speak)
 
 
 @router.post("/speak")
