@@ -87,7 +87,7 @@ def validate_capture_time(journey, recorded_at):
             tzinfo=timezone.utc
         )
 
-    if recorded_at < started_at - timedelta(seconds=30):
+    if recorded_at < started_at:
         raise HTTPException(
             status_code=422,
             detail="GPS timestamp predates journey"
@@ -255,25 +255,19 @@ def synchronize_gps(
 
     saved = 0
     duplicates = 0
+    rejected = 0
 
     try:
         for item in request.locations:
 
-            if item.captured_at is None:
-                raise HTTPException(
-                    status_code=422,
-                    detail=(
-                        "Offline GPS requires capture timestamp"
-                    )
-                )
-
-            recorded_at = normalize_capture_time(
-                item.captured_at
-            )
-
-            validate_capture_time(
-                journey, recorded_at
-            )
+            try:
+                if item.captured_at is None:
+                    raise HTTPException(status_code=422, detail="Missing capture timestamp")
+                recorded_at = normalize_capture_time(item.captured_at)
+                validate_capture_time(journey, recorded_at)
+            except HTTPException:
+                rejected += 1
+                continue
 
             existing = find_duplicate(
                 db,
@@ -309,5 +303,6 @@ def synchronize_gps(
         "journey_id": journey_id,
         "received": len(request.locations),
         "saved": saved,
-        "duplicates": duplicates
+        "duplicates": duplicates,
+        "rejected": rejected
     }

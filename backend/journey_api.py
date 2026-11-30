@@ -130,6 +130,14 @@ def start_journey(
     }
 
 
+@router.get("/mine")
+def get_my_journey(conductor: Conductor = Depends(get_current_conductor), db: Session = Depends(get_db)):
+    journey = db.query(Journey).filter_by(conductor_id=conductor.id, is_active=True).first()
+    if journey is None:
+        return {"journey": None}
+    return {"journey": {"journey_id": journey.id, "route_id": journey.route_id, "bus_number": journey.bus_number}}
+
+
 @router.get("/active")
 def get_active_journeys(
     db: Session = Depends(get_db)

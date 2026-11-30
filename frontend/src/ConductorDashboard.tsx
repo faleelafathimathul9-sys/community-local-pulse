@@ -38,10 +38,8 @@ function ConductorDashboard({ onLogout }: Props) {
   const journeyKey =
     `pulse-journey-${session?.conductor.employee_id}`
 
-  const [journeyId, setJourneyId] = useState<number | null>(() => {
-    const saved = Number(localStorage.getItem(journeyKey))
-    return saved > 0 ? saved : null
-  })
+  const [journeyId, setJourneyId] = useState<number | null>(null)
+  const [recovering, setRecovering] = useState(true)
 
   const token = session?.access_token
   const tokenRef = useRef(token)
@@ -140,6 +138,39 @@ function ConductorDashboard({ onLogout }: Props) {
     }
   }
 
+  // Recover the authenticated conductor's active journey from the server.
+  useEffect(() => {
+    let cancelled = false
+    const recover = async () => {
+      try {
+        let response
+        try {
+          response = await api.get('/api/journeys/mine', { headers: { Authorization: `Bearer ${tokenRef.current}` } })
+        } catch (error: any) {
+          if (error.response?.status !== 401) throw error
+          const renewed = await renewToken()
+          response = await api.get('/api/journeys/mine', { headers: { Authorization: `Bearer ${renewed}` } })
+        }
+        if (cancelled) return
+        const active = response.data.journey
+        if (active) {
+          setJourneyId(active.journey_id)
+          setBusNumber(active.bus_number)
+          setRouteId(String(active.route_id))
+          localStorage.setItem(journeyKey, String(active.journey_id))
+        } else {
+          localStorage.removeItem(journeyKey)
+          setJourneyId(null)
+        }
+        setRecovering(false)
+      } catch {
+        if (!cancelled) setMessage('Unable to recover journey. Reconnect and reload this page.')
+      }
+    }
+    if (token) void recover()
+    return () => { cancelled = true }
+  }, [token])
+
   // Load available routes.
   useEffect(() => {
     let cancelled = false
@@ -154,7 +185,7 @@ function ConductorDashboard({ onLogout }: Props) {
         setRoutes(available)
 
         if (available.length > 0) {
-          setRouteId(String(available[0].id))
+          setRouteId(previous => previous || String(available[0].id))
         }
       })
       .catch(() => {
@@ -193,7 +224,7 @@ function ConductorDashboard({ onLogout }: Props) {
 
         setGpsStatus('Synchronizing GPS readings...')
 
-        await authorizedPost(
+        const result = await authorizedPost(
           `/api/gps/${journeyId}/sync`,
           {
             locations: batch,
@@ -207,7 +238,7 @@ function ConductorDashboard({ onLogout }: Props) {
           latestQueue.slice(batch.length)
         )
 
-        setGpsStatus('GPS synchronized successfully')
+        setGpsStatus(result.data.rejected ? `GPS sync: ${result.data.rejected} invalid readings discarded; waiting for fresh GPS.` : 'GPS synchronized successfully')
       }
     } catch (error: any) {
       setGpsStatus(
@@ -278,6 +309,14 @@ function ConductorDashboard({ onLogout }: Props) {
           return
         }
 
+        if (!Number.isFinite(position.coords.accuracy) || position.coords.accuracy > 500) {
+          setGpsStatus('Waiting for accurate GPS (within 500 metres).')
+          return
+        }
+        if (now - position.timestamp > 30000) {
+          setGpsStatus('Waiting for a fresh GPS reading.')
+          return
+        }
         lastCapture.current = now
 
         const reading: GPSReading = {
@@ -567,7 +606,7 @@ function ConductorDashboard({ onLogout }: Props) {
 
             <button
               type="submit"
-              disabled={loading || !online}
+              disabled={loading || !online || recovering}
             >
               <Play size={17} />
 
@@ -594,7 +633,7 @@ function ConductorDashboard({ onLogout }: Props) {
 
             <button
               onClick={endJourney}
-              disabled={loading || !online}
+              disabled={loading || !online || recovering}
             >
               <Square size={17} />
 
