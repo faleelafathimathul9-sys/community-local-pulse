@@ -1,5 +1,9 @@
+
+import os
+
 from database import Base, engine, SessionLocal
-from models import Route, BusStop
+from models import Route, BusStop, Conductor
+from auth import hash_password
 
 
 def initialize_database():
@@ -66,6 +70,47 @@ def initialize_database():
             print("Database initialized successfully.")
             print("Demo route DEMO-101 is available.")
             print(f"New bus stops added: {added}")
+
+            name = os.getenv(
+                "DEMO_CONDUCTOR_NAME", "Demo Conductor"
+            ).strip()
+
+            employee_id = os.getenv(
+                "DEMO_CONDUCTOR_ID", ""
+            ).strip()
+
+            password = os.getenv(
+                "DEMO_CONDUCTOR_PASSWORD", ""
+            )
+
+            if not employee_id or not password:
+                print("Demo conductor credentials not set.")
+                return
+
+            if not name or not 12 <= len(password) <= 128:
+                print("Invalid demo conductor configuration.")
+                return
+
+            existing = db.query(Conductor).filter_by(
+                employee_id=employee_id
+            ).first()
+
+            if existing is None:
+
+                conductor = Conductor(
+                    name=name,
+                    employee_id=employee_id,
+                    password_hash=hash_password(password),
+                    is_authorized=True
+                )
+
+                db.add(conductor)
+                db.commit()
+
+                print("Demo conductor created successfully.")
+
+            else:
+                print("Demo conductor already exists.")
 
         except Exception:
 
