@@ -229,3 +229,162 @@ footer {
   font-size: 14px;
 }
 
+.auth-page,
+.dashboard-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 35px 20px;
+}
+
+.auth-card,
+.conductor-card,
+.journey-card,
+.gps-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 25px rgba(30, 60, 90, 0.05);
+}
+
+.auth-card {
+  max-width: 430px;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-card > svg,
+.dashboard-header svg {
+  color: #087f8c;
+}
+
+.auth-card h1,
+.auth-card p {
+  margin: 0;
+}
+
+.auth-card > p,
+.conductor-card p,
+.gps-card p {
+  color: #718096;
+}
+
+.auth-card label,
+.journey-card label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.auth-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+}
+
+.auth-input svg {
+  color: #718096;
+}
+
+.auth-input input,
+.journey-card input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font: inherit;
+  color: #172b4d;
+}
+
+.journey-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 450px;
+}
+
+.journey-card input {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+}
+
+.auth-card button,
+.journey-card button,
+.dashboard-header button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #087f8c;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-card button:disabled,
+.journey-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-card .back-button {
+  background: #e6f4f4;
+  color: #087f8c;
+}
+
+.auth-error {
+  color: #dc2626 !important;
+  font-size: 14px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.dashboard-header > div,
+.gps-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dashboard-header h1 {
+  font-size: 23px;
+}
+
+.conductor-card h2,
+.journey-card h2 {
+  margin-top: 0;
+}
+
+.gps-card h3,
+.gps-card p {
+  margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .auth-card,
+  .conductor-card,
+  .journey-card,
+  .gps-card {
+    padding: 20px;
+  }
+}
+
