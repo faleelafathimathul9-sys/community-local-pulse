@@ -87,7 +87,7 @@ def validate_capture_time(journey, recorded_at):
             tzinfo=timezone.utc
         )
 
-    if recorded_at < started_at:
+    if recorded_at < started_at - timedelta(seconds=30):
         raise HTTPException(
             status_code=422,
             detail="GPS timestamp predates journey"
